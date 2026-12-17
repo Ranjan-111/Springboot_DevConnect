@@ -1,5 +1,11 @@
 # DevConnect Lab 01
 
+- Student: Priyanshu Ranjan Kumar
+- Roll number: 25bcs10705
+- Email: priyanshu.25bcs10705@sst.scaler.com
+- Group: A
+- Starter: https://github.com/ayushsharmasst/DevConnect-2
+
 DevConnect is a Spring Boot API for developer profiles and projects. Controllers accept and return DTOs, services validate and map requests, and Spring Data JPA persists data in PostgreSQL.
 
 ## Run locally
@@ -42,7 +48,7 @@ SELECT skill_id FROM skills WHERE lower(name) = 'java' ORDER BY skill_id;
 | GET | `/api/v1/developers/{id}` | `200 OK` with a developer DTO |
 | PUT | `/api/v1/developers/{id}` | `200 OK` with the replaced developer |
 | PATCH | `/api/v1/developers/{id}` | `200 OK` with the updated developer |
-| GET | `/api/v1/developers/search?skill=Java&name=Ava&count=10` | `200 OK` with matches |
+| GET | `/api/v1/developers/search?skill=Java&name=Priyanshu&count=10` | `200 OK` with matches |
 | POST | `/api/v1/projects` | `201 Created` with a `Location` header and project DTO |
 | GET | `/api/v1/projects` | `200 OK` with a list |
 | GET | `/api/v1/projects/{id}` | `200 OK` with a project DTO |
@@ -104,10 +110,22 @@ export DEVCONNECT_TEST_DB_PASSWORD
 ./mvnw clean verify
 ```
 
-### Verification
+### Verification performed on 17 December 2026
 
-- PostgreSQL 17 and JDK 17. All 15 integration tests passed. The tests cover both CRUD-style APIs, skill searches, owned and joined projects, replacement, partial updates, explicit nulls, duplicates, invalid references, missing IDs, fractional relationship IDs, and whitespace-only PATCH fields.
-- The packaged app started against a separate PostgreSQL database. Newman ran all 20 Postman requests and passed all 31 assertions against the running app.
-- Fresh Maven wrapper downloads passed using the ZIP with `unzip` and the tarball fallback without it.
+- `./mvnw clean verify` passed: 15 integration tests, 0 failures, 0 errors, 0 skipped. Runtime: JDK 24.0.2, Java 17 compilation target, PostgreSQL 17.12.
+- The packaged JAR started against a separate PostgreSQL database. Newman ran all 20 collection requests and passed all 31 assertions.
+- With records present, nonmatching `NoSuchSkill` searches returned `[]` for both modules. Matching skill searches, unknown IDs, conflicts, PUT, PATCH, preserved fields and DTO responses were checked by the suite and collection.
+- SQL queries confirmed the developer and project changes in PostgreSQL. After stopping and restarting the packaged JAR against the same database, both GET responses exactly matched their pre-restart snapshots, including IDs, fields and timestamps.
+- No required implementation work remains incomplete. Repository upload and course-form submission are separate submission steps.
 
-Import [the Postman collection](postman/DevConnect-Lab-01.postman_collection.json), set `baseUrl`, `skillId`, and `skillName` in the collection variables, and run the folders in order. The create requests capture IDs for the subsequent requests.
+Import [the Postman collection](postman/DevConnect-Lab-01.postman_collection.json), set `baseUrl`, `skillId`, and `skillName` in the collection variables, and run the folders in order. The create requests capture IDs for subsequent requests. Use a clean disposable database for each full run: the collection deliberately uses Priyanshu's exact email, and creating that same profile again correctly returns `409`.
+
+To repeat the restart check: run the collection, save the responses from GET developer and project by their captured IDs, stop the app, restart it with the same database and `DEVCONNECT_DDL_AUTO=update`, and compare the responses. Search both `/api/v1/developers/search?skill=NoSuchSkill` and `/api/v1/projects/search?skill=NoSuchSkill` while records exist; both should return `200` with `[]`.
+
+## Submission
+
+Group A starter: https://github.com/ayushsharmasst/DevConnect-2
+
+Completed student repository: https://github.com/Ranjan-111/Springboot_DevConnect
+
+Submit the completed student repository URL through https://forms.gle/q7ZYxrNwAwsBNYpT9 after confirming the latest commit is visible and the instructor can access it.

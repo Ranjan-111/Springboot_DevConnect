@@ -142,7 +142,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/v1/developers/search?skill={{skillName}}&name={{runId}}&count=1"
+            "url": "{{baseUrl}}/api/v1/developers/search?skill={{skillName}}&name=Priyanshu&count=10"
           },
           "event": [
             {
